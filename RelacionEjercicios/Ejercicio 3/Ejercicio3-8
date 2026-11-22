@@ -1,0 +1,40 @@
+import entidades.Empleado;
+import entidades.Sucursal;
+
+
+//   RELACIÓN N:N "trabaja" entre Sucursal y Empleado se convierte en CLASE.
+
+
+
+public class Trabaja {
+    private String horario;
+    private String dia;
+    private Sucursal sucursal;
+    private Empleado empleado;
+
+    public Trabaja() { this("", "", new Sucursal(), new Empleado()); }
+
+    public Trabaja(String horario, String dia, Sucursal sucursal, Empleado empleado) {
+        this.horario = horario; this.dia = dia;
+        this.sucursal = sucursal; this.empleado = empleado;
+    }
+
+    public Trabaja(Trabaja o) {
+        this(o.horario, o.dia, new Sucursal(o.sucursal), new Empleado(o.empleado));
+    }
+
+    public String getHorario() { return horario; }
+    public void setHorario(String horario) { this.horario = horario; }
+    public String getDia() { return dia; }
+    public void setDia(String dia) { this.dia = dia; }
+    public Sucursal getSucursal() { return sucursal; }
+    public void setSucursal(Sucursal sucursal) { this.sucursal = sucursal; }
+    public Empleado getEmpleado() { return empleado; }
+    public void setEmpleado(Empleado empleado) { this.empleado = empleado; }
+
+    public void imprimir() {
+        System.out.println("Trabaja [dia=" + dia + ", horario=" + horario + "]");
+        sucursal.imprimir();
+        empleado.imprimir();
+    }
+}

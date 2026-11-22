@@ -1,0 +1,53 @@
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+import entidades.Cliente;
+import entidades.Domicilio;
+import entidades.Empleado;
+import entidades.Fabrica;
+import entidades.Producto;
+import entidades.Sucursal;
+import entidades.Tarjeta;
+
+
+public class Prueba {
+    public static void main(String[] args) {
+        // 1) Entidades sueltas (del jar)
+        Sucursal suc = new Sucursal(1, "Calle Mayor 10", "Aguilas");
+        Fabrica fab = new Fabrica("30-12345678-9", "Muebles SL", "Espana", 120, "Marta Ruiz");
+        Producto silla = new Producto(100, "Silla de oficina", "Negro", 45.5, fab);
+
+        Empleado emp = new Empleado();               // constructor por defecto + setters
+        emp.setLegajo(7);
+        emp.setDni("12345678A");
+        emp.setNombre("Luis Perez");
+        emp.setDomicilio(new Domicilio("Gran Via", 22, "Murcia"));
+        emp.agregarTelefono("600111222");            // atributo multivaluado
+        emp.agregarTelefono("968333444");
+
+        // 2) Relaciones 1:N dentro de las entidades
+        Cliente cli = new Cliente(5, "Ana Lopez", "Lorca", "87654321B",
+                LocalDate.of(1990, 5, 17), suc, 10.0);          // compra (descuento)
+        Tarjeta tar = new Tarjeta("4111111111111111", "Ana Lopez", 123,
+                LocalDate.of(2028, 9, 30), cli);               // utiliza
+
+        // 3) Relaciones N:N (clases de ESTE proyecto)
+        Trabaja t = new Trabaja("09:00-15:00", "Lunes", suc, emp);
+        Vende v = new Vende(59.99, suc, silla);
+
+        System.out.println("===== TARJETA (con su cliente y sucursal) =====");
+        tar.imprimir();
+        System.out.println("\n===== TRABAJA (N:N) =====");
+        t.imprimir();
+        System.out.println("\n===== VENDE (N:N) =====");
+        v.imprimir();
+
+        // 4) Constructor por copia: cambiar la copia NO cambia el original
+        Vende copia = new Vende(v);
+        copia.setPrecioVenta(10.0);
+        copia.getProducto().setColor("Rojo");
+        System.out.println("\n===== COPIA vs ORIGINAL =====");
+        System.out.println("original: " + v.getPrecioVenta() + " / " + v.getProducto().getColor());
+        System.out.println("copia:    " + copia.getPrecioVenta() + " / " + copia.getProducto().getColor());
+    }
+}

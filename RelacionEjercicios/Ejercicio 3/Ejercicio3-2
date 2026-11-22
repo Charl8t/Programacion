@@ -1,0 +1,39 @@
+// ENTIDAD Tarjeta (clave: numero).
+// Relación "utiliza": Cliente (1,1) - Tarjeta (1,n). Es 1:N.
+
+
+public class Tarjeta {
+    private String numero;
+    private String nombre;
+    private int codigo;
+    private LocalDate fechaVenc;
+    private Cliente cliente;   
+
+    public Tarjeta() { this("", "", 0, LocalDate.now(), new Cliente()); }
+
+    public Tarjeta(String numero, String nombre, int codigo, LocalDate fechaVenc, Cliente cliente) {
+        this.numero = numero; this.nombre = nombre; this.codigo = codigo;
+        this.fechaVenc = fechaVenc; this.cliente = cliente;
+    }
+
+    public Tarjeta(Tarjeta o) {
+        this(o.numero, o.nombre, o.codigo, o.fechaVenc, new Cliente(o.cliente));
+    }
+
+    public String getNumero() { return numero; }
+    public void setNumero(String numero) { this.numero = numero; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public int getCodigo() { return codigo; }
+    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public LocalDate getFechaVenc() { return fechaVenc; }
+    public void setFechaVenc(LocalDate fechaVenc) { this.fechaVenc = fechaVenc; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+
+    public void imprimir() {
+        System.out.println("Tarjeta [numero=" + numero + ", nombre=" + nombre + ", codigo=" + codigo
+                + ", vence=" + fechaVenc + "]");
+        cliente.imprimir();
+    }
+}

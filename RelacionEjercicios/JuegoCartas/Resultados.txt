@@ -1,0 +1,3 @@
+Jugador1: (ganados1)
+
+Jugador2: (ganados 2) 

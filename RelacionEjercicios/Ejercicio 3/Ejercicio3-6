@@ -1,0 +1,39 @@
+//  ENTIDAD Producto (clave: codigo).
+
+
+public class Producto {
+    private int codigo;
+    private String descripcion;
+    private String color;
+    private double costo;
+    private Fabrica fabrica;   // <- viene de la relación "tiene"
+
+    public Producto() { this(0, "", "", 0.0, new Fabrica()); }
+
+    public Producto(int codigo, String descripcion, String color, double costo, Fabrica fabrica) {
+        this.codigo = codigo; this.descripcion = descripcion; this.color = color;
+        this.costo = costo; this.fabrica = fabrica;
+    }
+
+    // Copia "profunda": también copiamos la Fabrica para no compartir el mismo objeto
+    public Producto(Producto o) {
+        this(o.codigo, o.descripcion, o.color, o.costo, new Fabrica(o.fabrica));
+    }
+
+    public int getCodigo() { return codigo; }
+    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+    public double getCosto() { return costo; }
+    public void setCosto(double costo) { this.costo = costo; }
+    public Fabrica getFabrica() { return fabrica; }
+    public void setFabrica(Fabrica fabrica) { this.fabrica = fabrica; }
+
+    public void imprimir() {
+        System.out.println("Producto [codigo=" + codigo + ", descripcion=" + descripcion
+                + ", color=" + color + ", costo=" + costo + "]");
+        fabrica.imprimir();
+    }
+}

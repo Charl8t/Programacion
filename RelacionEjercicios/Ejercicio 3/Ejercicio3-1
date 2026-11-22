@@ -1,0 +1,82 @@
+import java.time.LocalDate;
+
+import RelacionEjercicios.Sucursal;
+
+
+public class Ejercicio3 {
+    
+// 3. Crea el proyecto que tenga las clases equivalentes a las entidades del 
+// diagrama E-R, estas clases estarán completas con sus métodos y un método que 
+// imprime sus valores. De este proyecto generarás el package jar para incluirlo en
+// un nuevo proyecto. Este proyecto va a incluir las clases 
+// que salen de las relaciones N:N y el fichero Prueba.java en cuyo main harás 
+// uso de las funciones creadas. 
+
+
+//1 a 1; entidades(clases) en una es el objeto del otro (solo uno)
+//La que tiene la N; un objeto de la otra  (atr Tarjeta + Cliente)
+//N a N; la relacion es una clase (trabaja: horario, dia, obj sucursal, obj empleado)
+
+
+// ENTIDAD Cliente (clave: codigo).
+// Relación "compra" con Sucursal: Cliente (1,n) - Sucursal (1,1) -> es 1:N, no N:N,
+// por tanto NO necesita clase propia. Cliente lleva el OBJETO Sucursal y el
+// atributo de la relación (descuento).
+ 
+public class Cliente {
+    private int codigo;
+    private String nombre;
+    private String ciudad;
+    private String dni;
+    private LocalDate fechaNac;   
+    private Sucursal sucursal;    
+    private double descuento;     
+
+    public Cliente() {
+        this(0, "", "", "", LocalDate.of(2000, 1, 1), new Sucursal(), 0.0);
+    }
+
+    public Cliente(int codigo, String nombre, String ciudad, String dni,
+                   LocalDate fechaNac, Sucursal sucursal, double descuento) {
+        this.codigo = codigo; this.nombre = nombre; this.ciudad = ciudad; this.dni = dni;
+        this.fechaNac = fechaNac; this.sucursal = sucursal; this.descuento = descuento;
+    }
+
+    public Cliente(Cliente o) {
+        this(o.codigo, o.nombre, o.ciudad, o.dni, o.fechaNac, o.sucursal, o.descuento);
+    }
+
+    public int getCodigo() { return codigo; }
+    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getCiudad() { return ciudad; }
+    public void setCiudad(String ciudad) { this.ciudad = ciudad; }
+    public String getDni() { return dni; }
+    public void setDni(String dni) { this.dni = dni; }
+    public LocalDate getFechaNac() { return fechaNac; }
+    public void setFechaNac(LocalDate fechaNac) { this.fechaNac = fechaNac; }
+    public Sucursal getSucursal() { return sucursal; }
+    public void setSucursal(Sucursal sucursal) { this.sucursal = sucursal; }
+    public double getDescuento() { return descuento; }
+    public void setDescuento(double descuento) { this.descuento = descuento; }
+
+    public void imprimir() {
+        System.out.println("Cliente [codigo=" + codigo + ", nombre=" + nombre + ", ciudad=" + ciudad
+                + ", DNI=" + dni + ", fechaNac=" + fechaNac + ", descuento=" + descuento + "%]");
+        System.out.println("Sucursal: " + sucursal);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+}
+
+

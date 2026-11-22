@@ -1,0 +1,29 @@
+
+//  ENTIDAD Sucursal (clave: numero).
+//  Sus relaciones con Empleado (trabaja) y Producto (vende) son N:N,
+
+
+public class Sucursal {
+    private int numero;
+    private String domicilio;
+    private String ciudad;
+
+    public Sucursal() { this(0, "", ""); }
+
+    public Sucursal(int numero, String domicilio, String ciudad) {
+        this.numero = numero; this.domicilio = domicilio; this.ciudad = ciudad;
+    }
+
+    public Sucursal(Sucursal o) { this(o.numero, o.domicilio, o.ciudad); }
+
+    public int getNumero() { return numero; }
+    public void setNumero(int numero) { this.numero = numero; }
+    public String getDomicilio() { return domicilio; }
+    public void setDomicilio(String domicilio) { this.domicilio = domicilio; }
+    public String getCiudad() { return ciudad; }
+    public void setCiudad(String ciudad) { this.ciudad = ciudad; }
+
+    public void imprimir() {
+        System.out.println("Sucursal [numero=" + numero + ", domicilio=" + domicilio + ", ciudad=" + ciudad + "]");
+    }
+}
