@@ -68,7 +68,7 @@ public class Ejercicio2 {
 
         public Hechizo(String nombre, int minimo, int maximo) {
             this.nombre = nombre;
-            this.poder = new Random().nextInt(maximo - minimo + 1) + minimo;
+            this.poder = new Random().nextInt(30 - 10 + 1) + 10;
         }
 
         public String getNombre() { return nombre; }
@@ -106,5 +106,4 @@ public class Ejercicio2 {
         @Override
         public String toString() { return nombre + " (Vida: " + vida + ") - " + hechizo; }
     }
-}
 }
